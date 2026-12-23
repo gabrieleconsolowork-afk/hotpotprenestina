@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hot Pot Prenestina — Hot pot cinese a Roma</title>
+<meta name="description" content="Hot Pot Prenestina: la tradizione culinaria cinese della hot pot a Roma. Scegli il brodo, la salsa e gli ingredienti, cuoci al tavolo e condividi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&text=%E7%81%AB%E9%94%85%E8%81%9A%E6%B1%A4%E5%91%B3%E5%AE%B6%E9%B2%9C%E8%BE%A3%E9%81%93&display=swap" rel="stylesheet">
+<style>
+:root{--red:#d30000;--red2:#b00000;--cream:#f1ead8;--ink:#1e1e20}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.7 Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--cream)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+h1,h2,h3,.btn,nav a,.logo-txt{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-weight:400;letter-spacing:.01em}
+h2{font-size:clamp(40px,5.5vw,72px);line-height:1;margin-bottom:24px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.btn{display:inline-block;padding:12px 26px;border-radius:999px;font-size:17px;letter-spacing:.03em;transition:.2s}
+.btn-white{background:#fff;color:var(--red)}
+.btn-white:hover{background:var(--cream)}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--red2)}
+
+/* NAV */
+nav{position:absolute;top:0;left:0;right:0;z-index:10;color:#fff}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:140px;max-width:1240px}
+.logo{--h:56px;color:#fff}
+.logo-txt{display:flex;flex-direction:column;line-height:1;white-space:nowrap;gap:calc(var(--h)*.09)}
+.logo-txt b{font-weight:400;font-size:calc(var(--h)*.58)}
+.logo-txt span{font-size:calc(var(--h)*.345);letter-spacing:.075em}
+nav ul{display:flex;gap:40px;list-style:none}
+nav ul a{font-size:22px;opacity:.85}
+nav ul a:hover{opacity:1}
+nav .btn{display:none}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;color:#fff;padding:120px 24px 80px;
+  background:url("https://images.unsplash.com/photo-1703945530505-2f06e3e1cf97?w=2000&q=80") center/cover}
+.hero::before{content:"";position:absolute;inset:0;background:var(--red);opacity:.62}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.25),transparent 65%)}
+.hero>div{position:relative;z-index:1;max-width:1000px}
+.hero h1{font-size:clamp(52px,9vw,120px);line-height:.95}
+.hero p{font-size:clamp(17px,1.6vw,20px);margin:18px 0 30px}
+
+/* SPLIT SECTIONS */
+section{padding:110px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.split img{width:100%;aspect-ratio:2/3;object-fit:cover;max-height:640px}
+.split.rev .media{order:2}
+.cream{background:var(--cream)}
+.cream h2{color:var(--red)}
+.red{color:var(--cream);
+  background-color:var(--red);
+  background-image:
+    radial-gradient(circle at 50% 100%,transparent 38%,#c00000 39%,#c00000 42%,transparent 43%,transparent 52%,#c00000 53%,#c00000 56%,transparent 57%);
+  background-size:64px 32px}
+.red .btn-red{background:#fff;color:var(--red)}
+.red .btn-red:hover{background:var(--cream)}
+.text p{margin-bottom:16px}
+.text p strong{font-weight:600}
+.text .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+
+/* STEPS */
+.steps{list-style:none;counter-reset:s;margin:8px 0 0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;gap:16px;padding:18px 0;border-top:1px solid rgba(241,234,216,.3)}
+.steps li:last-child{border-bottom:1px solid rgba(241,234,216,.3)}
+.steps li::before{content:"0" counter(s);font-family:Anton;font-size:34px;line-height:1}
+.steps b{font-family:Anton;font-weight:400;text-transform:uppercase;font-size:22px;letter-spacing:.02em;display:block;line-height:1.2}
+
+/* BROTHS */
+.broths{list-style:none}
+.broths li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px dashed rgba(30,30,32,.25)}
+.broths b{font-family:Anton;font-weight:400;text-transform:uppercase;font-size:22px;color:var(--ink)}
+.broths span{font-size:14px;font-weight:600;color:var(--red);white-space:nowrap}
+
+/* FOR WHO */
+.center{text-align:center}
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:48px}
+.who div{--n:12px;padding:40px 24px;text-align:center;
+  background:linear-gradient(#fff,#fff) center/100% calc(100% - 2*var(--n)) no-repeat,
+             linear-gradient(#fff,#fff) center/calc(100% - 2*var(--n)) 100% no-repeat}
+.who h3{color:var(--red);font-size:28px;line-height:1;margin-bottom:10px}
+.who p{font-size:15px}
+
+/* FOOTER */
+footer{background:var(--red);color:var(--cream);padding:90px 0 30px}
+.foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:48px}
+footer h2{font-size:44px;margin-bottom:16px}
+footer p{margin-bottom:6px}
+footer a:hover{text-decoration:underline}
+.social{display:flex;gap:16px;margin-top:16px}
+.legal{margin-top:72px;padding-top:24px;border-top:1px solid rgba(241,234,216,.3);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;opacity:.85}
+
+@media (max-width:900px){
+  nav ul{display:none}
+  nav .btn{display:inline-block;padding:10px 20px;font-size:15px}
+  nav .wrap{height:100px}
+  .logo{--h:46px}
+  section{padding:80px 0}
+  .split{grid-template-columns:1fr;gap:40px}
+  .split .media,.split.rev .media{order:0}
+  .split img{aspect-ratio:4/3}
+  .who{grid-template-columns:1fr 1fr}
+  .foot{grid-template-columns:1fr}
+}
+@media (max-width:520px){.who{grid-template-columns:1fr}.wrap{padding:0 16px}}
+@media (min-width:901px){#ristorante .media,#brodi .media{order:-1}}
+
+/* GRANA FISSA su tutto il sito */
+body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.4;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.2' intercept='-.6'/%3E%3CfeFuncG type='linear' slope='2.2' intercept='-.6'/%3E%3CfeFuncB type='linear' slope='2.2' intercept='-.6'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:220px 220px}
+/* secondo strato: rende la grana visibile anche sui fondi chiari */
+body::before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.22;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.2' intercept='-.6'/%3E%3CfeFuncG type='linear' slope='2.2' intercept='-.6'/%3E%3CfeFuncB type='linear' slope='2.2' intercept='-.6'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:220px 220px}
+
+/* STICKER 3D (absolute, a cavallo tra sezioni) */
+body{overflow-x:clip}
+.stk{position:relative;height:0;z-index:6;pointer-events:none}
+.stk img{position:absolute;top:0;height:auto;will-change:transform}
+.stk-1 img{left:7vw;width:clamp(240px,27vw,420px);--r:-12deg;transform:translateY(-55%) rotate(var(--r));animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(-55%) rotate(var(--r))}50%{transform:translateY(-60%) rotate(calc(var(--r) + 3deg))}}
+@media (max-width:900px){.stk-1 img{width:62vw;left:auto;right:4vw}}
+.stk-2 img{right:7vw;width:clamp(200px,22vw,340px);--r:194deg;transform:translateY(-55%) rotate(var(--r));animation:float 7s ease-in-out -2s infinite}
+@media (max-width:900px){.stk-2 img{width:50vw;right:10vw}}
+.stk-3 img{left:9vw;width:clamp(140px,13vw,220px);--r:-16deg;transform:translateY(-55%) rotate(var(--r));animation:float 6.5s ease-in-out -4s infinite}
+@media (max-width:900px){.stk-3 img{width:32vw;left:12vw}.stk-3 + section{padding-top:120px}}
+
+/* IDENTITÀ: caratteri giganti, timbri, striscia */
+.han{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-weight:900}
+section[data-han]{position:relative;overflow:hidden}
+section[data-han]::before{content:attr(data-han);position:absolute;left:max(-2vw,calc((100% - 1100px) / 2 - 160px));bottom:-.18em;font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-weight:900;font-size:clamp(260px,34vw,520px);line-height:1;color:rgba(211,0,0,.06);pointer-events:none;user-select:none}
+section.red[data-han]::before{color:#c00000;left:auto;right:max(-2vw,calc((100% - 1100px) / 2 - 160px))}
+section[data-han] > .wrap{position:relative;z-index:1}
+
+.seal{display:inline-grid;place-items:center;width:58px;height:58px;margin-bottom:18px;background:var(--red);color:var(--cream);border-radius:6px;transform:rotate(-6deg);
+  font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-weight:900;font-size:22px;line-height:1;writing-mode:vertical-rl;letter-spacing:.05em;
+  box-shadow:inset 0 0 0 3px var(--red),inset 0 0 0 5px var(--cream)}
+.red .seal{background:var(--cream);color:var(--red);box-shadow:inset 0 0 0 3px var(--cream),inset 0 0 0 5px var(--red)}
+
+.marquee{background:var(--ink);color:var(--cream);overflow:hidden;white-space:nowrap;padding:18px 0;user-select:none}
+.marquee .track{display:inline-flex;animation:marquee 32s linear infinite}
+.marquee span{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:clamp(22px,2.6vw,34px);letter-spacing:.04em;padding:0 22px;display:inline-flex;align-items:center}
+.marquee .han{color:var(--red);font-size:clamp(24px,2.8vw,36px)}
+.marquee .dot{color:var(--red);padding:0}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ANIMAZIONI */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.js nav{animation:fade 1s var(--ease) .2s both}
+.js .hero h1{animation:up 1.1s var(--ease) .15s both}
+.js .hero p{animation:up 1.1s var(--ease) .35s both}
+.js .hero .btn{animation:up 1.1s var(--ease) .55s both}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.media{overflow:hidden}
+.js .media.rv{transform:none}
+.js .media.rv img{transform:scale(1.08);transition:transform 1.6s var(--ease)}
+.js .media.rv.in img{transform:none}
+@media (prefers-reduced-motion:reduce){
+  .stk img{animation:none}
+  .js nav,.js .hero h1,.js .hero p,.js .hero .btn{animation:none}
+  .js .rv,.js .media.rv img{opacity:1;transform:none;transition:none}
+  .marquee .track{animation:none}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Hot Pot Prenestina">
+      <span class="logo-txt" aria-hidden="true"><b>Hot Pot</b><span>Prenestina</span></span>
+    </a>
+    <ul>
+      <li><a href="#ristorante">Il ristorante</a></li>
+      <li><a href="#come-funziona">Hot pot</a></li>
+      <li><a href="#brodi">Brodi</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#contatti">Contatti</a></li>
+    </ul>
+    <a href="#contatti" class="btn btn-white">Prenota</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div>
+    <h1>Immergiti nella tradizione cinese</h1>
+    <p>La hot pot arriva a Roma: brodo bollente al centro del tavolo, ingredienti freschi, tutto da condividere.</p>
+    <a href="#contatti" class="btn btn-white">Prenota il tuo tavolo</a>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="track"><span>Hot pot</span><span class="dot">●</span><span class="han">火锅</span><span class="dot">●</span><span>Brodo bollente</span><span class="dot">●</span><span>Ingredienti freschi</span><span class="dot">●</span><span class="han">辣</span><span class="dot">●</span><span>Cuoci al tavolo</span><span class="dot">●</span><span>Condividi</span><span class="dot">●</span><span class="han">聚</span><span class="dot">●</span><span>Hot pot</span><span class="dot">●</span><span class="han">火锅</span><span class="dot">●</span><span>Brodo bollente</span><span class="dot">●</span><span>Ingredienti freschi</span><span class="dot">●</span><span class="han">辣</span><span class="dot">●</span><span>Cuoci al tavolo</span><span class="dot">●</span><span>Condividi</span><span class="dot">●</span><span class="han">聚</span><span class="dot">●</span><span>Hot pot</span><span class="dot">●</span><span class="han">火锅</span><span class="dot">●</span><span>Brodo bollente</span><span class="dot">●</span><span>Ingredienti freschi</span><span class="dot">●</span><span class="han">辣</span><span class="dot">●</span><span>Cuoci al tavolo</span><span class="dot">●</span><span>Condividi</span><span class="dot">●</span><span class="han">聚</span><span class="dot">●</span><span>Hot pot</span><span class="dot">●</span><span class="han">火锅</span><span class="dot">●</span><span>Brodo bollente</span><span class="dot">●</span><span>Ingredienti freschi</span><span class="dot">●</span><span class="han">辣</span><span class="dot">●</span><span>Cuoci al tavolo</span><span class="dot">●</span><span>Condividi</span><span class="dot">●</span><span class="han">聚</span><span class="dot">●</span></div></div>
+
+<div class="stk stk-1" aria-hidden="true"><img src="img/sticker-1.png" alt=""></div>
+
+<!-- IL RISTORANTE -->
+<section class="cream" id="ristorante" data-han="聚">
+  <div class="wrap split">
+    <div class="text">
+      <span class="seal" aria-hidden="true">火锅</span>
+      <h2>Il ristorante</h2>
+      <p><strong>Hot Pot Prenestina</strong> porta a Roma il rito cinese della pentola al centro del tavolo. Un posto pensato per <strong>famiglie, amici, colleghi e coppie</strong> che vogliono vivere insieme un momento di piena convivialità.</p>
+      <p>Al centro di tutto c'è la <strong>hot pot</strong>: un piatto dalla storia millenaria, fatto di ingredienti freschi e genuini, da cuocere al tavolo e condividere in armonia.</p>
+      <div class="btns"><a href="#menu" class="btn btn-red">Scopri il menu</a></div>
+    </div>
+    <div class="media"><img src="https://images.unsplash.com/photo-1766065886536-3b73b5c60139?w=1000&q=80" alt="Hot pot fumante al tavolo" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- COME FUNZIONA -->
+<section class="red" id="come-funziona" data-han="锅">
+  <div class="wrap split rev">
+    <div class="text">
+      <h2>Il tuo rituale, al tavolo</h2>
+      <p>Niente piatti che arrivano già pronti: qui si cucina insieme, al ritmo che decidi tu.</p>
+      <ol class="steps">
+        <li><div><b>Scegli il brodo</b>Fino a tre basi diverse nella stessa pentola.</div></li>
+        <li><div><b>Componi la salsa</b>Sesamo, soia, aglio, peperoncino, coriandolo: la tua miscela.</div></li>
+        <li><div><b>Ordina gli ingredienti</b>Carne, pesce, verdure, tofu e noodles arrivano crudi e freschi.</div></li>
+        <li><div><b>Cuoci e condividi</b>Pochi secondi nel brodo e sei pronto. Senza attese, senza rinunce.</div></li>
+      </ol>
+      <div class="btns"><a href="#contatti" class="btn btn-red">Prenota il tuo tavolo</a></div>
+    </div>
+    <div class="media"><img src="https://images.unsplash.com/photo-1614104030967-5ca61a54247b?w=1000&q=80" alt="Hot pot con verdure e carne vista dall'alto" loading="lazy"></div>
+  </div>
+</section>
+
+<div class="stk stk-2" aria-hidden="true"><img src="img/sticker-2.webp" alt="" loading="lazy"></div>
+
+<!-- BRODI -->
+<section class="cream" id="brodi" data-han="汤">
+  <div class="wrap split">
+    <div class="text">
+      <span class="seal" aria-hidden="true">鲜汤</span>
+      <h2>Tipologie<br>di hot pot</h2>
+      <p>Rispettiamo le origini della tradizione cinese, ma amiamo rinnovarla con creatività: per chi ama la carne, il pesce e anche per i vegetariani.</p>
+      <ul class="broths">
+        <li><b>Piccante Sichuan</b><span>Piccante</span></li>
+        <li><b>Brodo d'ossa</b><span>Delicato</span></li>
+        <li><b>Pomodoro</b><span>Delicato</span></li>
+        <li><b>Funghi</b><span>Vegetariano</span></li>
+        <li><b>Tom yum</b><span>Medio</span></li>
+      </ul>
+    </div>
+    <div class="media"><img src="https://images.unsplash.com/photo-1611345157614-26d3bdd10c93?w=1000&q=80" alt="Brodo piccante con peperoncini" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="red" id="menu" data-han="味">
+  <div class="wrap split rev">
+    <div class="text">
+      <span class="seal" aria-hidden="true">味道</span>
+      <h2>Il nostro menu</h2>
+      <p>Pensato per condividere in tutto relax, e completamente personalizzabile: scegli le basi, la salsa e tra i tanti piatti caldi e freddi proposti dallo chef.</p>
+      <p>Oltre alla tradizione, tante portate <strong>fusion</strong> e piatti adatti ai più piccoli. Da bere: acqua, cocktail, birra, vino e bibite analcoliche.</p>
+      <div class="btns">
+        <!-- TODO: link al PDF del menu -->
+        <a href="#" class="btn btn-red">Sfoglia il menu</a>
+      </div>
+    </div>
+    <div class="media"><img src="https://images.unsplash.com/photo-1682496178113-6275890f1fd7?w=1000&q=80" alt="Pentola hot pot con ingredienti" loading="lazy"></div>
+  </div>
+</section>
+
+<div class="stk stk-3" aria-hidden="true"><img src="img/sticker-3.png" alt="" loading="lazy"></div>
+
+<!-- PER TUTTI -->
+<section class="cream">
+  <div class="wrap center">
+    <h2 style="color:var(--red)">Un tavolo per tutti</h2>
+    <p style="max-width:620px;margin:0 auto">Per un viaggio nel gusto della cucina cinese o per scoprire nuovi sapori: vieni con chi vuoi.</p>
+    <div class="who">
+      <div><h3>Famiglie</h3><p>Brodi delicati e piatti per i più piccoli.</p></div>
+      <div><h3>Amici</h3><p>Una pentola al centro e serate lunghe.</p></div>
+      <div><h3>Colleghi</h3><p>Cene di gruppo e ricorrenze.</p></div>
+      <div><h3>Coppie</h3><p>Due brodi, una pentola, un appuntamento.</p></div>
+    </div>
+    <a href="#contatti" class="btn btn-red" style="margin-top:44px">Prenota il tuo tavolo</a>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track"><span>Hot pot</span><span class="dot">●</span><span class="han">火锅</span><span class="dot">●</span><span>Brodo bollente</span><span class="dot">●</span><span>Ingredienti freschi</span><span class="dot">●</span><span class="han">辣</span><span class="dot">●</span><span>Cuoci al tavolo</span><span class="dot">●</span><span>Condividi</span><span class="dot">●</span><span class="han">聚</span><span class="dot">●</span><span>Hot pot</span><span class="dot">●</span><span class="han">火锅</span><span class="dot">●</span><span>Brodo bollente</span><span class="dot">●</span><span>Ingredienti freschi</span><span class="dot">●</span><span class="han">辣</span><span class="dot">●</span><span>Cuoci al tavolo</span><span class="dot">●</span><span>Condividi</span><span class="dot">●</span><span class="han">聚</span><span class="dot">●</span><span>Hot pot</span><span class="dot">●</span><span class="han">火锅</span><span class="dot">●</span><span>Brodo bollente</span><span class="dot">●</span><span>Ingredienti freschi</span><span class="dot">●</span><span class="han">辣</span><span class="dot">●</span><span>Cuoci al tavolo</span><span class="dot">●</span><span>Condividi</span><span class="dot">●</span><span class="han">聚</span><span class="dot">●</span><span>Hot pot</span><span class="dot">●</span><span class="han">火锅</span><span class="dot">●</span><span>Brodo bollente</span><span class="dot">●</span><span>Ingredienti freschi</span><span class="dot">●</span><span class="han">辣</span><span class="dot">●</span><span>Cuoci al tavolo</span><span class="dot">●</span><span>Condividi</span><span class="dot">●</span><span class="han">聚</span><span class="dot">●</span></div></div>
+
+<footer id="contatti">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h2>Prenota</h2>
+        <p>Chiamaci o scrivici su WhatsApp per prenotare il tuo tavolo.</p>
+        <!-- TODO: numeri del locale (wa.me/39..., tel:+39...) -->
+        <div class="btns" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">
+          <a href="#contatti" class="btn btn-white">WhatsApp</a>
+          <a href="#contatti" class="btn btn-white">Chiama</a>
+        </div>
+      </div>
+      <div>
+        <h2>Contatti</h2>
+        <!-- TODO: dati reali -->
+        <p><strong>Telefono:</strong><br>Da definire</p>
+        <p><strong>Dove siamo:</strong><br>Via da definire, Roma</p>
+        <!-- TODO: link Instagram del locale -->
+      </div>
+      <div>
+        <h2>Orari</h2>
+        <p>Aperti tutti i giorni</p>
+        <p>Lun–Dom · 12:00–15:00 / 19:00–23:30</p>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Hot Pot Prenestina · Roma · P.IVA —</span>
+      <span><a href="#">Privacy Policy</a> · <a href="#">Cookie Policy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Comparsa morbida allo scroll
+(() => {
+  const groups = [
+    ['.split .text, .split .media, .center > h2, .center > p, .center > .btn', 0],
+    ['.steps li', .08], ['.broths li', .06], ['.who > div', .1], ['.foot > div', .1]
+  ];
+  groups.forEach(([sel, step]) => {
+    const seen = new Map();
+    document.querySelectorAll(sel).forEach(el => {
+      const i = seen.get(el.parentNode) || 0;
+      seen.set(el.parentNode, i + 1);
+      el.classList.add('rv');
+      if (step) el.style.setProperty('--d', (i * step) + 's');
+    });
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+})();
+</script>
+
+</body>
+</html>
